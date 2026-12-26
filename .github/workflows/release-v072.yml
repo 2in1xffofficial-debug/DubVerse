@@ -1,0 +1,39 @@
+name: Release DubVerse v0.7.2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Join chunks and verify SHA256
+        run: |
+          cat chunks/part* > DubVerse-v0.7.2.apk
+          echo "486e82525086a1e88d4cc88d73e55739f2f18da2980bba51921c7e327cd61ab9  DubVerse-v0.7.2.apk" | sha256sum -c -
+          ls -lh DubVerse-v0.7.2.apk
+
+      - name: Create GitHub Release v0.7.2
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.7.2
+          name: DubVerse v0.7.2 – Free AI Video Dubbing App (APK)
+          body: |
+            ## DubVerse v0.7.2
+
+            Advanced dubbing upgrade:
+            - Real on-device speaker detection (diarization) with per-speaker voice casting
+            - 135-voice matching pool — recommended voice auto-selected to match each speaker
+            - Save voices with a Saved tag; see "Voices used" after every dub
+            - AI vocal-removal models keep laughter, music and sound effects
+            - Tighter mouth sync and silent-ending protection
+            - Automatic matching-voice failover
+
+            Free bring-your-own-API-key app. Android 8+. APK size ~187 MB (AI models bundled).
+          files: DubVerse-v0.7.2.apk
